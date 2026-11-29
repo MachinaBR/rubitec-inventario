@@ -2,7 +2,7 @@
 
 Aplicación académica para identificar equipos, consultar su configuración, registrar alquileres y devoluciones, documentar revisiones y conservar su historial. Da continuidad al diseño del momento 2.
 
-**Estado: API y flujo principal de React verificados localmente con H2; diez pruebas de integración aprobadas y compilación de React completada.** También pasaron 155 comprobaciones de reglas puras. El [registro de API](docs/evidencias/pruebas_manuales_backend.md) documenta catorce casos observados en Thunder Client. La [prueba de interfaz](docs/evidencias/pruebas_interfaz_local.md) confirma ingreso, búsquedas, devolución, pendientes, revisión, nueva salida e historial del caso MAB. La [corrección de CORS](docs/evidencias/correccion_cors.md) quedó comprobada también desde el navegador después del reinicio. Siguen pendientes PostgreSQL, las comprobaciones adicionales indicadas en PRUEBAS.md y los despliegues. El empaquetado JAR necesita descargar dependencias adicionales. El repositorio público es [MachinaBR/rubitec-inventario](https://github.com/MachinaBR/rubitec-inventario). Las URLs del backend y frontend siguen pendientes.
+**Estado: flujo principal de React verificado localmente y CI de GitHub aprobada con PostgreSQL 16.16.** Las diez pruebas de integración pasaron con H2 local y con PostgreSQL en GitHub Actions. También se completaron 155 comprobaciones de reglas, el empaquetado JAR y la compilación de React. La [ejecución de CI](https://github.com/MachinaBR/rubitec-inventario/actions/runs/46303878781) y su [resumen](docs/evidencias/github_actions.json) conservan la evidencia. El [registro de API](docs/evidencias/pruebas_manuales_backend.md) documenta catorce casos observados en Thunder Client y la [prueba de interfaz](docs/evidencias/pruebas_interfaz_local.md) registra el ciclo del caso MAB. El repositorio público ya contiene el código y la documentación técnica. Siguen pendientes los despliegues con sus URLs, las capturas del informe y las comprobaciones adicionales de PRUEBAS.md.
 
 ## Arquitectura general
 
@@ -66,7 +66,7 @@ Se prepararon Java 21, Maven 3.10.2 y Node.js 24.22.3 con npm 11.19.1 como herra
 
 Para abrir la carpeta en Visual Studio Code, abrir `RUBITEC.code-workspace`. Para comprobar el backend desde la sesión normal de Windows, ejecutar con doble clic `COMPROBAR_BACKEND.cmd`. Este archivo descarga dependencias y ejecuta `mvn verify`; todavía no inicia el servidor. El registro queda en `backend/target/verificacion-local.log`. `BUILD SUCCESS` confirma que se completaron tanto las pruebas como el empaquetado.
 
-Las diez pruebas de integración se ejecutaron y pasaron en la copia corregida mediante `mvn test`. El registro resumido está en `docs/evidencias/pruebas_backend.json`. Incluyen la nueva prueba del acceso desde el origen del frontend. El empaquetado JAR sigue pendiente: la ejecución anterior de `mvn verify` necesitó dependencias adicionales del empaquetador que no estaban en la caché.
+Las diez pruebas de integración pasaron localmente con H2 mediante `mvn test`; el resumen está en `docs/evidencias/pruebas_backend.json`. Después, GitHub Actions ejecutó `mvn -B verify` con PostgreSQL 16.16: diez pruebas aprobadas y JAR ejecutable generado. La evidencia de esa ejecución está en `docs/evidencias/github_actions.json`.
 
 Para arrancar la API desde la sesión normal de Windows, ejecutar `INICIAR_BACKEND.cmd` y conservar su ventana abierta. La dirección de comprobación es `http://127.0.0.1:8080/api/health`. El archivo `backend/target/servidor-local.log` registra el arranque. El inicio por HTTP y las operaciones indicadas en el registro manual ya fueron verificados el 29 de noviembre de 2026.
 
@@ -138,7 +138,7 @@ cd backend
 mvn verify
 ```
 
-Las pruebas usan una base H2 aislada por defecto, nunca la base de trabajo. Para ejecutarlas contra una base PostgreSQL **exclusiva de pruebas**, configurar `TEST_DB_URL`, `TEST_DB_USER` y `TEST_DB_PASSWORD`. Su esquema se crea y elimina durante las pruebas. GitHub Actions está preparado para verificar la API con PostgreSQL y construir el frontend cuando se publique el repositorio.
+Las pruebas usan una base H2 aislada por defecto, nunca la base de trabajo. Para ejecutarlas contra una base PostgreSQL **exclusiva de pruebas**, configurar `TEST_DB_URL`, `TEST_DB_USER` y `TEST_DB_PASSWORD`. Su esquema se crea y elimina durante las pruebas. GitHub Actions ya verificó esta configuración con PostgreSQL 16.16 y compiló el frontend correctamente.
 
 ### Postman
 
@@ -179,7 +179,7 @@ La ejecución local por HTTP y el flujo principal desde React ya están document
 
 ## Retos, mejoras futuras y aprendizajes
 
-Los retos de diseño fueron conservar la identidad de cada activo, separar ubicación de condición técnica y mantener el historial al actualizar datos. En la ejecución se corrigieron problemas de autenticación, acceso a entidades relacionadas y configuración CORS. Las pruebas automatizadas y las solicitudes reales ayudaron a identificar cada causa. El flujo local por HTTP y desde React ya fue verificado; PostgreSQL y los despliegues todavía deben comprobarse.
+Los retos de diseño fueron conservar la identidad de cada activo, separar ubicación de condición técnica y mantener el historial al actualizar datos. Se corrigieron problemas de autenticación, acceso a entidades relacionadas y CORS. Las pruebas automatizadas y las solicitudes reales ayudaron a identificar sus causas. El flujo local y las pruebas de API con PostgreSQL ya se verificaron; el siguiente paso es comprobar los despliegues públicos.
 
 Mejoras previstas: gestión de usuarios persistentes, recuperación de acceso, migraciones, paginación, pruebas de rendimiento con 1.000 equipos, ranuras RAM, documentos adjuntos asociados a varios eventos y pruebas automáticas del navegador. La reflexión personal final debe escribirse con la experiencia real del estudiante al ejecutar y depurar el proyecto.
 

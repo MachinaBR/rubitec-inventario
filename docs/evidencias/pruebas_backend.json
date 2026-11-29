@@ -60,5 +60,5 @@
       "resultado": "OK"
     }
   ],
-  "empaquetado_jar": "Pendiente de descargar dependencias adicionales del empaquetador."
+  "empaquetado_jar": "No evaluado en esta ejecución local; github_actions.json documenta la verificación posterior y el JAR generado en GitHub."
 }

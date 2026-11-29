@@ -1,0 +1,34 @@
+{
+  "fecha": "2026-11-29T14:59:39-05:00",
+  "zona_horaria": "America/Bogota",
+  "repositorio": "https://github.com/MachinaBR/rubitec-inventario",
+  "commit_codigo_validado": "fb8c7ad746412bf7c3262e11db9e9832e2064584",
+  "workflow": "Verificar aplicación",
+  "run_id": 46303878781,
+  "url": "https://github.com/MachinaBR/rubitec-inventario/actions/runs/46303878781",
+  "resultado": "success",
+  "backend": {
+    "job_id": 141474732427,
+    "resultado": "success",
+    "comando": "mvn -B verify",
+    "base_datos": "PostgreSQL 16.16",
+    "pruebas": 10,
+    "fallos": 0,
+    "errores": 0,
+    "omitidas": 0,
+    "jar": "backend/target/inventario-0.1.0.jar",
+    "jar_ejecutable": true
+  },
+  "frontend": {
+    "job_id": 141474732644,
+    "resultado": "success",
+    "comandos": [
+      "npm ci",
+      "npm run build"
+    ],
+    "vite": "7.3.8",
+    "modulos": 29,
+    "duracion_compilacion_ms": 990
+  },
+  "limite": "La ejecución de CI no sustituye la comprobación de los despliegues públicos ni la demostración del navegador en producción."
+}

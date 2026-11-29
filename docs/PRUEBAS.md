@@ -10,15 +10,15 @@ Resultado observado: `155 comprobaciones de reglas completadas correctamente.`
 
 Después se compiló el backend completo y se ejecutaron sus diez pruebas de integración con MockMvc y H2: **10 pruebas, 0 fallos, 0 errores, 0 omitidas**. Se verificaron los perfiles, las credenciales incorrectas, los movimientos, el stock, los pendientes, la baja lógica, el historial, la concurrencia, el rollback y CORS. El resumen de cada caso y su tiempo está en `evidencias/pruebas_backend.json`.
 
-Esta evidencia automatizada valida la integración dentro del proceso de pruebas. Además, se observaron catorce casos manuales por HTTP con Thunder Client, documentados en el [registro de API](evidencias/pruebas_manuales_backend.md). También se verificó el [flujo principal desde React](evidencias/pruebas_interfaz_local.md): ingreso, búsquedas, devolución, pendiente, rechazo de alistamiento inválido, cierre, revisión, nueva salida e historial. Todas estas comprobaciones usaron H2 local; PostgreSQL sigue pendiente.
+La prueba local usa H2 y MockMvc. Además, se observaron catorce casos HTTP en Thunder Client, documentados en el [registro de API](evidencias/pruebas_manuales_backend.md), y el [flujo principal desde React](evidencias/pruebas_interfaz_local.md). Después, la [ejecución de GitHub Actions](https://github.com/MachinaBR/rubitec-inventario/actions/runs/46303878781) repitió las diez pruebas con PostgreSQL 16.16, sin fallos, errores ni casos omitidos, empaquetó el JAR y compiló React. El [resumen de CI](evidencias/github_actions.json) identifica el commit y ambos trabajos aprobados.
 
 ## Qué no se pudo comprobar todavía
 
 El entorno de preparación no pudo resolver inicialmente el servidor de dependencias de Maven. Se prepararon Maven 3.10.2 y Microsoft OpenJDK 21.0.13.1 y se aprovecharon las dependencias descargadas al ejecutar el comprobador desde la sesión de Windows. Las diez pruebas se ejecutaron en la copia corregida y terminaron sin fallos.
 
-El empaquetado JAR sigue pendiente: después de las pruebas, Maven necesitó bibliotecas adicionales del empaquetador que no estaban en la caché. El arranque desde el entorno del asistente quedó bloqueado por sus restricciones de conexiones locales. La API sí se inició con `INICIAR_BACKEND.cmd` desde la sesión normal de Windows, con registro de arranque y respuestas HTTP verificadas.
+El empaquetado local inicial necesitó dependencias que no estaban en la caché. Esa limitación quedó superada en GitHub Actions, donde `mvn -B verify` generó el JAR ejecutable con BUILD SUCCESS. La API local se inició con INICIAR_BACKEND.cmd desde la sesión normal de Windows y sus respuestas HTTP se verificaron.
 
-Se prepararon Node.js 24.22.3 y npm 11.19.1, se instalaron las dependencias y se comprobó el inicio de Vite 7.3.8. npm run build terminó correctamente. El fallo inicial de CORS se corrigió y, después del reinicio, el ingreso y el flujo principal desde React funcionaron. La [corrección y su prueba](evidencias/correccion_cors.md) están documentadas. Siguen pendientes GitHub Actions, PostgreSQL y las verificaciones adicionales señaladas en la tabla.
+Se prepararon Node.js 24.22.3 y npm 11.19.1 para la ejecución local de Vite 7.3.8. La compilación local y la de GitHub Actions terminaron correctamente. El fallo inicial de CORS se corrigió y, después del reinicio, el ingreso y el flujo principal desde React funcionaron. La [corrección y su prueba](evidencias/correccion_cors.md) están documentadas. Siguen pendientes las verificaciones adicionales señaladas en la tabla y las URLs públicas del backend y frontend.
 
 ## Cobertura de las diez pruebas de integración ejecutadas
 

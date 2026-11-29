@@ -1,6 +1,6 @@
 # Publicación del proyecto
 
-Estado actual: [repositorio público creado](https://github.com/MachinaBR/rubitec-inventario) en la cuenta MachinaBR y rama principal main. El código está organizado en commits de backend, frontend y documentación. GitHub Actions y los servicios de alojamiento con sus URLs siguen pendientes de verificación.
+Estado actual: [repositorio público publicado](https://github.com/MachinaBR/rubitec-inventario) en la cuenta MachinaBR y rama principal main. El código está organizado en commits de backend, frontend y documentación. La [ejecución de GitHub Actions](https://github.com/MachinaBR/rubitec-inventario/actions/runs/46303878781) aprobó las diez pruebas de API con PostgreSQL 16.16, el empaquetado JAR y la compilación de React. Siguen pendientes los servicios de alojamiento y sus URLs.
 
 ## 1. GitHub
 
@@ -17,7 +17,7 @@ git branch -M main
 
 El remoto origin utiliza https://github.com/MachinaBR/rubitec-inventario.git. Los commits temáticos se registran con las fechas reales de la preparación y se apoyan en el commit inicial creado por GitHub. Los próximos cambios deben describir el trabajo realizado.
 
-GitHub Actions está preparado para verificar la API en un contenedor PostgreSQL 16 temporal y compilar React. La contraseña de la base de pruebas se genera durante cada ejecución, se oculta en los registros y se transmite a los siguientes pasos mediante GITHUB_ENV. El contenedor escucha solo en 127.0.0.1 del runner y se elimina al terminar. El frontend usa Node.js 24, npm ci y el package-lock.json real; el backend usa Java 21. El workflow utiliza actions/checkout v7, actions/setup-java v6 y actions/setup-node v7, con permiso de lectura del repositorio. Ambos trabajos deben terminar correctamente en GitHub antes de la entrega.
+GitHub Actions verifica la API en un contenedor PostgreSQL 16 temporal y compila React. La contraseña de pruebas se genera durante cada ejecución, se oculta en los registros y se transmite mediante GITHUB_ENV. El contenedor escucha en 127.0.0.1 del runner y se elimina al terminar. El frontend usa Node.js 24 y npm ci con el package-lock.json; el backend usa Java 21. El workflow utiliza actions/checkout v7, actions/setup-java v6 y actions/setup-node v7, con permiso de lectura del repositorio. Ambos trabajos ya terminaron correctamente; el resultado está en evidencias/github_actions.json.
 
 ## 2. PostgreSQL y backend en Render
 
