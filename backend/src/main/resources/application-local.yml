@@ -1,0 +1,10 @@
+# Perfil exclusivo para practicar localmente sin instalar un servidor PostgreSQL.
+spring:
+  config:
+    import: optional:file:./.env.local.properties
+  datasource:
+    url: jdbc:h2:file:./data/rubitec;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password: ""
+app:
+  demo-data: true
