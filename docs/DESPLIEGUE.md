@@ -1,0 +1,63 @@
+# Publicación del proyecto
+
+Estado actual: [repositorio público creado](https://github.com/MachinaBR/rubitec-inventario) en la cuenta MachinaBR y rama principal main. El código está organizado en commits de backend, frontend y documentación. GitHub Actions y los servicios de alojamiento con sus URLs siguen pendientes de verificación.
+
+## 1. GitHub
+
+El repositorio del proyecto es https://github.com/MachinaBR/rubitec-inventario. Conservar backend, frontend, docs, postman, scripts y .github. La revisión de los archivos preparados para Git confirmó que los archivos .env, datos locales, cachés, dependencias y rutas locales de herramientas están excluidos por .gitignore.
+
+Si se inicializa desde cero:
+
+```powershell
+git init
+git add .
+git commit -m "feat: implementar inventario técnico de Rubitec"
+git branch -M main
+```
+
+El remoto origin utiliza https://github.com/MachinaBR/rubitec-inventario.git. Los commits temáticos se registran con las fechas reales de la preparación y se apoyan en el commit inicial creado por GitHub. Los próximos cambios deben describir el trabajo realizado.
+
+GitHub Actions está preparado para verificar la API en un contenedor PostgreSQL 16 temporal y compilar React. La contraseña de la base de pruebas se genera durante cada ejecución, se oculta en los registros y se transmite a los siguientes pasos mediante GITHUB_ENV. El contenedor escucha solo en 127.0.0.1 del runner y se elimina al terminar. El frontend usa Node.js 24, npm ci y el package-lock.json real; el backend usa Java 21. El workflow utiliza actions/checkout v7, actions/setup-java v6 y actions/setup-node v7, con permiso de lectura del repositorio. Ambos trabajos deben terminar correctamente en GitHub antes de la entrega.
+
+## 2. PostgreSQL y backend en Render
+
+Crear una base PostgreSQL y un servicio web conectado al repositorio. Elegir Docker y establecer `backend/Dockerfile` como archivo de construcción y `backend` como contexto. El contenedor ejecuta pruebas antes de empaquetar y arranca el JAR con Java 21. Configurar `/api/health` como comprobación de salud.
+
+| Variable de Render | Valor |
+| --- | --- |
+| `DB_URL` | `jdbc:postgresql://HOST:5432/BASE` suministrados por la base |
+| `DB_USER` / `DB_PASSWORD` | Credenciales reales de PostgreSQL |
+| `ADMIN_USER` / `ADMIN_PASSWORD` | Cuenta de administración propia |
+| `TECNICO_USER` / `TECNICO_PASSWORD` | Cuenta técnica propia |
+| `CORS_ORIGINS` | Origen HTTPS exacto del frontend, sin ruta ni barra final |
+| `DEMO_DATA` | `false`; `true` solo para una demostración con información ficticia |
+
+Si el proveedor exige TLS, añadir su configuración requerida a la URL JDBC. La contraseña se configura por separado. No pegar una URL `postgresql://usuario:clave@...` como `DB_URL`: esta aplicación espera el formato JDBC. No habilitar el perfil `local` en el despliegue.
+
+Guardar la URL real del backend después de una publicación exitosa. Verificar `/api/health` y una consulta autenticada. Revisar los planes y condiciones vigentes antes de aceptar costos.
+
+## 3. Frontend en Vercel
+
+Importar el mismo repositorio. Configurar `frontend` como directorio raíz, Vite como framework, `npm run build` como construcción y `dist` como salida.
+
+Crear `VITE_API_URL` con la URL HTTPS real del backend y el sufijo `/api`. Esta variable se incorpora durante la construcción; al modificarla hay que volver a desplegar.
+
+Copiar el origen definitivo del frontend a `CORS_ORIGINS` en Render y volver a desplegar el backend. Abrir la web, ingresar y repetir un flujo completo. No basta con que cargue la pantalla de acceso.
+
+## 4. Evidencias reales
+
+Agregar las tres URLs al README y al informe. Capturar el inventario, una salida/devolución, el stock resultante, una respuesta de error y el historial. Registrar los resultados de las pruebas en producción y grabar el video después de verificar esos enlaces.
+
+## Referencias
+
+GitHub. (s. f.). *Building and testing Node.js*. GitHub Docs. https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs
+
+GitHub Actions. (s. f.-a). *Checkout* [Repositorio de código]. GitHub. https://github.com/actions/checkout
+
+GitHub Actions. (s. f.-b). *Setup Java* [Repositorio de código]. GitHub. https://github.com/actions/setup-java
+
+GitHub Actions. (s. f.-c). *Setup Node* [Repositorio de código]. GitHub. https://github.com/actions/setup-node
+
+Render. (s. f.). *Docker on Render*. https://render.com/docs/docker
+
+Vercel. (s. f.). *Vite on Vercel*. https://vercel.com/docs/frameworks/frontend/vite

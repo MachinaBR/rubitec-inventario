@@ -1,0 +1,945 @@
+{
+  "info": {
+    "name": "RUBITEC - Flujo MVP y validaciones",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Ejecutar en orden sobre datos ficticios. Completar contraseñas en variables. Las pruebas están preparadas, no se han ejecutado durante la creación."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
+    },
+    {
+      "key": "adminUser",
+      "value": "admin"
+    },
+    {
+      "key": "adminPassword",
+      "value": ""
+    },
+    {
+      "key": "tecnicoUser",
+      "value": "tecnico"
+    },
+    {
+      "key": "tecnicoPassword",
+      "value": ""
+    },
+    {
+      "key": "equipoId",
+      "value": ""
+    },
+    {
+      "key": "serial",
+      "value": ""
+    },
+    {
+      "key": "version",
+      "value": "0"
+    },
+    {
+      "key": "pendienteId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Salud de API y base de datos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "02 - Sesión técnica",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{tecnicoUser}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{tecnicoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/sesion"
+      }
+    },
+    {
+      "name": "03 - Crear equipo de prueba",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"equipoId\", \"RBT-\" + Math.floor(10000000 + Math.random() * 89999999));",
+              "pm.collectionVariables.set(\"serial\", \"POSTMAN-\" + Date.now() + \"-\" + Math.floor(Math.random() * 10000));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set(\"version\", pm.response.json().equipo.version);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{tecnicoUser}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{tecnicoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/equipos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idRubitec\": \"{{equipoId}}\",\n  \"serial\": \"{{serial}}\",\n  \"tipo\": \"Portátil\",\n  \"marca\": \"Lenovo\",\n  \"modelo\": \"T480\",\n  \"procesador\": \"Intel Core i5\",\n  \"graficos\": \"Por verificar\",\n  \"ramGb\": 16,\n  \"almacenamiento\": \"SSD 512 GB\",\n  \"sistemaOperativo\": \"Windows 11\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "04 - Consultar productos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{adminUser}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{adminPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/productos?q={{equipoId}}"
+      }
+    },
+    {
+      "name": "05 - Actualizar ficha y registrar cambio",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{tecnicoUser}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{tecnicoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/equipos/{{equipoId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"serial\": \"{{serial}}\",\n  \"tipo\": \"Portátil\",\n  \"marca\": \"Lenovo\",\n  \"modelo\": \"T480\",\n  \"procesador\": \"Intel Core i5\",\n  \"graficos\": \"Por verificar\",\n  \"ramGb\": 32,\n  \"almacenamiento\": \"SSD 512 GB\",\n  \"sistemaOperativo\": \"Windows 11\",\n  \"version\": {{version}}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "06 - Revisión satisfactoria",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{tecnicoUser}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{tecnicoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/equipos/{{equipoId}}/revisiones",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estado\": \"LISTO\",\n  \"pruebas\": \"Encendido, batería, teclado y pantalla\",\n  \"hallazgos\": \"Sin novedades en la prueba\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "07 - Salida a alquiler",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{adminUser}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{adminPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/movimientos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idRubitec\": \"{{equipoId}}\",\n  \"tipo\": \"SALIDA\",\n  \"cantidad\": 1,\n  \"empresa\": \"MAB\",\n  \"entrega\": \"Ana de prueba\",\n  \"recibe\": \"Jhonny de prueba\",\n  \"documento\": \"ACT-POSTMAN\",\n  \"observaciones\": \"Datos ficticios para probar el MVP\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "08 - Rechazar segunda salida",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{adminUser}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{adminPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/movimientos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idRubitec\": \"{{equipoId}}\",\n  \"tipo\": \"SALIDA\",\n  \"cantidad\": 1,\n  \"empresa\": \"MAB\",\n  \"entrega\": \"Ana de prueba\",\n  \"recibe\": \"Jhonny de prueba\",\n  \"documento\": \"ACT-POSTMAN\",\n  \"observaciones\": \"Datos ficticios para probar el MVP\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "09 - Rechazar cantidad negativa",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{adminUser}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{adminPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/movimientos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idRubitec\": \"{{equipoId}}\",\n  \"tipo\": \"SALIDA\",\n  \"cantidad\": -1,\n  \"empresa\": \"MAB\",\n  \"entrega\": \"Ana de prueba\",\n  \"recibe\": \"Jhonny de prueba\",\n  \"documento\": \"ACT-POSTMAN\",\n  \"observaciones\": \"Datos ficticios para probar el MVP\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "10 - Registrar devolución",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{adminUser}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{adminPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/movimientos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idRubitec\": \"{{equipoId}}\",\n  \"tipo\": \"DEVOLUCION\",\n  \"cantidad\": 1,\n  \"empresa\": \"MAB\",\n  \"entrega\": \"Ana de prueba\",\n  \"recibe\": \"Jhonny de prueba\",\n  \"documento\": \"MEM-POSTMAN\",\n  \"observaciones\": \"Datos ficticios para probar el MVP\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "11 - Rechazar devolución repetida",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{adminUser}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{adminPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/movimientos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idRubitec\": \"{{equipoId}}\",\n  \"tipo\": \"DEVOLUCION\",\n  \"cantidad\": 1,\n  \"empresa\": \"MAB\",\n  \"entrega\": \"Ana de prueba\",\n  \"recibe\": \"Jhonny de prueba\",\n  \"documento\": \"ACT-POSTMAN\",\n  \"observaciones\": \"Datos ficticios para probar el MVP\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "12 - Confirmar stock y pendiente de revisión",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Stock físico 1 y todavía no disponible\", () => { const f = pm.response.json(); pm.expect(f.stock).to.eql(1); pm.expect(f.disponible).to.eql(false); pm.expect(f.equipo.estadoTecnico).to.eql(\"PENDIENTE_REVISION\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{adminUser}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{adminPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/equipos/{{equipoId}}"
+      }
+    },
+    {
+      "name": "13 - Abrir falla de batería",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set(\"pendienteId\", pm.response.json().idPendiente);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{tecnicoUser}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{tecnicoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/equipos/{{equipoId}}/pendientes",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"falla\": \"Se apaga al desconectar el cargador\",\n  \"accion\": \"Revisar batería\",\n  \"responsable\": \"Técnico de prueba\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "14 - Impedir listo con pendiente abierto",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{tecnicoUser}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{tecnicoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/equipos/{{equipoId}}/revisiones",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estado\": \"LISTO\",\n  \"pruebas\": \"Encendido, batería, teclado y pantalla\",\n  \"hallazgos\": \"Sin novedades en la prueba\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "15 - Cerrar pendiente con acción",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{tecnicoUser}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{tecnicoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/pendientes/{{pendienteId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accionRealizada\": \"Batería reemplazada y probada\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "16 - Nueva revisión satisfactoria",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{tecnicoUser}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{tecnicoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/equipos/{{equipoId}}/revisiones",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estado\": \"LISTO\",\n  \"pruebas\": \"Encendido, batería, teclado y pantalla\",\n  \"hallazgos\": \"Sin novedades en la prueba\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "17 - Consultar historial",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{adminUser}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{adminPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/equipos/{{equipoId}}/historial"
+      }
+    },
+    {
+      "name": "18 - Recurso inexistente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{adminUser}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{adminPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/equipos/NO-EXISTE-PRUEBA"
+      }
+    },
+    {
+      "name": "19 - Impedir movimiento al técnico",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{tecnicoUser}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{tecnicoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/movimientos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idRubitec\": \"{{equipoId}}\",\n  \"tipo\": \"SALIDA\",\n  \"cantidad\": 1,\n  \"empresa\": \"MAB\",\n  \"entrega\": \"Ana de prueba\",\n  \"recibe\": \"Jhonny de prueba\",\n  \"documento\": \"ACT-POSTMAN\",\n  \"observaciones\": \"Datos ficticios para probar el MVP\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "20 - Baja lógica de equipo de prueba",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{tecnicoUser}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{tecnicoPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/productos/{{equipoId}}"
+      }
+    },
+    {
+      "name": "21 - Confirmar baja y conservar ficha",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Baja lógica y stock 0\", () => { const f = pm.response.json(); pm.expect(f.equipo.activo).to.eql(false); pm.expect(f.stock).to.eql(0); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{adminUser}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{adminPassword}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/equipos/{{equipoId}}"
+      }
+    }
+  ]
+}

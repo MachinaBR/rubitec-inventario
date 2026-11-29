@@ -1,0 +1,64 @@
+{
+  "fecha": "2026-11-29T14:53:28.592053-05:00",
+  "fecha_fuente": "Fecha de modificación del informe XML de Surefire",
+  "zona_horaria": "America/Bogota",
+  "java": "21.0.13.1",
+  "base_datos": "H2 en memoria, modo PostgreSQL",
+  "pruebas": 10,
+  "fallos": 0,
+  "errores": 0,
+  "omitidas": 0,
+  "casos": [
+    {
+      "nombre": "corsPermiteFrontendYRechazaOrigenesNoAutorizados",
+      "segundos": "0.274",
+      "resultado": "OK"
+    },
+    {
+      "nombre": "dosSalidasSimultaneasSoloRegistranUna",
+      "segundos": "0.683",
+      "resultado": "OK"
+    },
+    {
+      "nombre": "serialUnicoYRamNoNegativa",
+      "segundos": "0.196",
+      "resultado": "OK"
+    },
+    {
+      "nombre": "fallaBloqueaAlquilerYCerrarPendienteExigeNuevaRevision",
+      "segundos": "0.587",
+      "resultado": "OK"
+    },
+    {
+      "nombre": "bajaEsLogicaYNoEliminaHistorial",
+      "segundos": "0.184",
+      "resultado": "OK"
+    },
+    {
+      "nombre": "flujoCompletoConservaStockEHistorialYEvitaRepetidos",
+      "segundos": "0.545",
+      "resultado": "OK"
+    },
+    {
+      "nombre": "cantidadesInvalidasYEquipoInexistenteNoModificanDatos",
+      "segundos": "0.377",
+      "resultado": "OK"
+    },
+    {
+      "nombre": "falloAlGuardarHistorialRevierteCambioDeConfiguracion",
+      "segundos": "0.089",
+      "resultado": "OK"
+    },
+    {
+      "nombre": "accesoYPerfilesSeValidanEnServidor",
+      "segundos": "0.168",
+      "resultado": "OK"
+    },
+    {
+      "nombre": "edicionDetectaFichaDesactualizadaYConservaAntesYDespues",
+      "segundos": "0.187",
+      "resultado": "OK"
+    }
+  ],
+  "empaquetado_jar": "Pendiente de descargar dependencias adicionales del empaquetador."
+}

@@ -1,0 +1,65 @@
+# Pruebas y evidencias
+
+Fecha de preparación: 29 de noviembre de 2026.
+
+## Qué se comprobó
+
+Se compilaron con `javac --release 21` las reglas de inventario y su verificador aislado. Se ejecutaron 155 comprobaciones que cubren combinaciones de activo/inactivo, ubicación, condición técnica, pendientes, stock, salidas, devoluciones, cantidades inválidas y revisiones.
+
+Resultado observado: `155 comprobaciones de reglas completadas correctamente.`
+
+Después se compiló el backend completo y se ejecutaron sus diez pruebas de integración con MockMvc y H2: **10 pruebas, 0 fallos, 0 errores, 0 omitidas**. Se verificaron los perfiles, las credenciales incorrectas, los movimientos, el stock, los pendientes, la baja lógica, el historial, la concurrencia, el rollback y CORS. El resumen de cada caso y su tiempo está en `evidencias/pruebas_backend.json`.
+
+Esta evidencia automatizada valida la integración dentro del proceso de pruebas. Además, se observaron catorce casos manuales por HTTP con Thunder Client, documentados en el [registro de API](evidencias/pruebas_manuales_backend.md). También se verificó el [flujo principal desde React](evidencias/pruebas_interfaz_local.md): ingreso, búsquedas, devolución, pendiente, rechazo de alistamiento inválido, cierre, revisión, nueva salida e historial. Todas estas comprobaciones usaron H2 local; PostgreSQL sigue pendiente.
+
+## Qué no se pudo comprobar todavía
+
+El entorno de preparación no pudo resolver inicialmente el servidor de dependencias de Maven. Se prepararon Maven 3.10.2 y Microsoft OpenJDK 21.0.13.1 y se aprovecharon las dependencias descargadas al ejecutar el comprobador desde la sesión de Windows. Las diez pruebas se ejecutaron en la copia corregida y terminaron sin fallos.
+
+El empaquetado JAR sigue pendiente: después de las pruebas, Maven necesitó bibliotecas adicionales del empaquetador que no estaban en la caché. El arranque desde el entorno del asistente quedó bloqueado por sus restricciones de conexiones locales. La API sí se inició con `INICIAR_BACKEND.cmd` desde la sesión normal de Windows, con registro de arranque y respuestas HTTP verificadas.
+
+Se prepararon Node.js 24.22.3 y npm 11.19.1, se instalaron las dependencias y se comprobó el inicio de Vite 7.3.8. npm run build terminó correctamente. El fallo inicial de CORS se corrigió y, después del reinicio, el ingreso y el flujo principal desde React funcionaron. La [corrección y su prueba](evidencias/correccion_cors.md) están documentadas. Siguen pendientes GitHub Actions, PostgreSQL y las verificaciones adicionales señaladas en la tabla.
+
+## Cobertura de las diez pruebas de integración ejecutadas
+
+| Caso | Resultado esperado |
+| --- | --- |
+| API protegida sin autenticación | 401; salud pública accesible |
+| CORS desde React y desde un origen ajeno | Preflight permitido 200; sesión autenticada 200 y sin credenciales 401 legibles desde React; origen no autorizado 403 |
+| Administración intenta crear equipo | 403 |
+| Técnico intenta registrar movimiento | 403 |
+| Alta → revisión → salida → devolución | Stock 1 → 0 → 1 y retorno pendiente de revisión |
+| Segunda salida / devolución del mismo equipo | 409 y sin evento adicional |
+| Cantidad -1, 0 o 2 | 400 y stock intacto |
+| Equipo inexistente | 404 |
+| Falla abierta y salida a alquiler | 409 |
+| Cierre de pendiente sin acción | 400 |
+| Cierre duplicado | 409 |
+| Pendiente cerrado | Continúa sin disponibilidad hasta otra revisión |
+| Serial duplicado / RAM negativa | 409 / 400 |
+| Editar una versión antigua de ficha | 409 |
+| Fallo de persistencia del historial | Se revierte el cambio de configuración |
+| Baja de equipo | Se conserva ficha e historial |
+| Dos salidas simultáneas | Solo una 201; la otra 409 |
+
+La prueba de rollback fuerza un error real superando el tamaño de la columna `usuario` del evento. Pasó: se comprobó que la configuración anterior y el historial se conservaron. El mensaje SQL de ese caso corresponde al fallo provocado deliberadamente.
+
+## Verificación manual de la aplicación completa
+
+La siguiente tabla distingue las comprobaciones ya observadas desde React de las que siguen pendientes. Los detalles, referencias de movimientos e identificadores de eventos están en el registro de interfaz enlazado arriba.
+
+| Prueba | Pasos | Criterio de aceptación | Resultado observado |
+| --- | --- | --- | --- |
+| Alta | Registrar ID y serial nuevos | Aparece en inventario, pendiente de revisión | Pendiente |
+| Búsqueda | Buscar por ID y por serial | Se recupera el mismo equipo | Verificado con RBT-00005 y DEMO-LENOVO-005 |
+| Devolución MAB | Devolver RBT-00005 | En bodega, stock 1, no disponible | Verificado; total en bodega de 3 a 4 y equipo pendiente de revisión |
+| Pendiente | Abrir falla de batería | No listo y evento visible | Verificado sobre el caso de demostración |
+| Reparación | Cerrar pendiente con acción | Exige nueva revisión | Verificado; acción registrada expresamente como simulación académica |
+| Revisión satisfactoria | Guardar pruebas y resultado Listo | Disponible si no tiene pendientes | Verificado; disponibles de 1 a 2 |
+| Nueva salida | Registrar alquiler con administración | Stock físico disminuye en uno | Verificado; total en bodega de 4 a 3 |
+| Navegación móvil | Revisar con pantalla estrecha | Formularios y ficha utilizables | Pendiente |
+| Error de conexión | Apagar temporalmente la API | Mensaje legible y sin falsa confirmación | Pendiente |
+| Persistencia | Reiniciar backend | Se conservan los eventos | Verificado; continuaron visibles PRUEBA-SALIDA-001 y PRUEBA-DEVOLUCION-001 |
+| Despliegue | Repetir flujo en URLs públicas | Mismos estados y respuestas correctas | Pendiente |
+
+Capturar inventario antes y después, respuesta de Thunder Client o Postman, historial y enlaces reales. Las pruebas de rendimiento del momento 2 requieren una medición adicional; todavía no se evaluaron.
