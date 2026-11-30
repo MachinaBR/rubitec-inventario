@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import java.security.Principal;
 import java.util.List;
 
-/** Productos es un alias del recurso Equipos para el vocabulario de la actividad. */
+/** Las rutas de productos y equipos comparten las operaciones de inventario. */
 @RestController
 @RequestMapping({"/api/equipos", "/api/productos"})
 public class EquipoController {

@@ -1,0 +1,36 @@
+databases:
+  - name: rubitec-db
+    plan: free
+    region: virginia
+    databaseName: rubitec
+    postgresMajorVersion: "16"
+    ipAllowList: []
+
+services:
+  - type: web
+    name: rubitec-api
+    runtime: docker
+    plan: free
+    region: virginia
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: RENDER_POSTGRES_URL
+        fromDatabase:
+          name: rubitec-db
+          property: connectionString
+      - key: DB_USER
+        fromDatabase:
+          name: rubitec-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: rubitec-db
+          property: password
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: TECNICO_PASSWORD
+        generateValue: true
+      - key: DEMO_DATA
+        value: "false"
