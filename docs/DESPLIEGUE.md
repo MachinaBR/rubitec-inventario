@@ -1,6 +1,6 @@
 # Publicación del proyecto
 
-Estado actual: [repositorio público publicado](https://github.com/MachinaBR/rubitec-inventario) en la cuenta MachinaBR y rama principal main. El código está organizado en commits de backend, frontend y documentación. La [ejecución de GitHub Actions](https://github.com/MachinaBR/rubitec-inventario/actions/runs/46303878781) aprobó las diez pruebas de API con PostgreSQL 16.16, el empaquetado JAR y la compilación de React. Siguen pendientes los servicios de alojamiento y sus URLs.
+Estado actual: [repositorio público publicado](https://github.com/MachinaBR/rubitec-inventario) en la cuenta MachinaBR y rama principal main. El código está organizado en commits de backend, frontend y documentación. La [ejecución de GitHub Actions](https://github.com/MachinaBR/rubitec-inventario/actions/runs/46303878781) aprobó las diez pruebas de API con PostgreSQL 16.16, el empaquetado JAR y la compilación de React. El backend ya responde en Render. Falta verificar el frontend público y su acceso al inventario.
 
 ## 1. GitHub
 
@@ -34,13 +34,13 @@ Crear una base PostgreSQL y un servicio web conectado al repositorio. Elegir Doc
 
 Si el proveedor exige TLS, añadir su configuración requerida a la URL JDBC. La contraseña se configura por separado. No pegar una URL `postgresql://usuario:clave@...` como `DB_URL`: esta aplicación espera el formato JDBC. No habilitar el perfil `local` en el despliegue.
 
-Guardar la URL real del backend después de una publicación exitosa. Verificar `/api/health` y una consulta autenticada. Revisar los planes y condiciones vigentes antes de aceptar costos.
+El servicio público está en https://rubitec-api.onrender.com. El 30 de noviembre de 2026, la consulta desde el navegador a [la ruta de salud](https://rubitec-api.onrender.com/api/health) devolvió `{"estado":"UP","servicio":"rubitec-api"}`. La verificación del inventario requiere además una consulta autenticada.
 
 ## 3. Frontend en Vercel
 
 Importar el mismo repositorio. Configurar `frontend` como directorio raíz, Vite como framework, `npm run build` como construcción y `dist` como salida.
 
-Crear `VITE_API_URL` con la URL HTTPS real del backend y el sufijo `/api`. Esta variable se incorpora durante la construcción; al modificarla hay que volver a desplegar.
+La compilación de producción toma `VITE_API_URL=https://rubitec-api.onrender.com/api` de `frontend/.env.production`. Si se traslada la API, se puede configurar la nueva dirección en las variables de entorno del proyecto en Vercel y volver a desplegar. Los valores con el prefijo `VITE_` son públicos.
 
 Copiar el origen definitivo del frontend a `CORS_ORIGINS` en Render y volver a desplegar el backend. Abrir la web, ingresar y repetir un flujo completo. No basta con que cargue la pantalla de acceso.
 

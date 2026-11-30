@@ -2,6 +2,8 @@
 .env
 .env.*
 !.env.example
+# Configuración pública de Vite que se incorpora al JavaScript de producción.
+!/frontend/.env.production
 *.pem
 *.key
 # Archivos generados

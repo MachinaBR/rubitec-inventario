@@ -2,7 +2,7 @@
 
 Aplicación académica para identificar equipos, consultar su configuración, registrar alquileres y devoluciones, documentar revisiones y conservar su historial. Da continuidad al diseño del momento 2.
 
-**Estado: flujo principal de React verificado localmente y CI de GitHub aprobada con PostgreSQL 16.16.** Las diez pruebas de integración pasaron con H2 local y con PostgreSQL en GitHub Actions. También se completaron 155 comprobaciones de reglas, el empaquetado JAR y la compilación de React. La [ejecución de CI](https://github.com/MachinaBR/rubitec-inventario/actions/runs/46303878781) y su [resumen](docs/evidencias/github_actions.json) conservan la evidencia. El [registro de API](docs/evidencias/pruebas_manuales_backend.md) documenta catorce casos observados en Thunder Client y la [prueba de interfaz](docs/evidencias/pruebas_interfaz_local.md) registra el ciclo del caso MAB. El repositorio público ya contiene el código y la documentación técnica. Siguen pendientes los despliegues con sus URLs, las capturas del informe y las comprobaciones adicionales de PRUEBAS.md.
+**Estado: flujo principal de React verificado localmente y CI de GitHub aprobada con PostgreSQL 16.16.** Las diez pruebas de integración pasaron con H2 local y con PostgreSQL en GitHub Actions. También se completaron 155 comprobaciones de reglas, el empaquetado JAR y la compilación de React. La [ejecución de CI](https://github.com/MachinaBR/rubitec-inventario/actions/runs/46303878781) y su [resumen](docs/evidencias/github_actions.json) conservan la evidencia. El [registro de API](docs/evidencias/pruebas_manuales_backend.md) documenta catorce casos observados en Thunder Client y la [prueba de interfaz](docs/evidencias/pruebas_interfaz_local.md) registra el ciclo del caso MAB. El repositorio público ya contiene el código y la documentación técnica. El backend está publicado en Render. Quedan por verificar el frontend público y los casos adicionales de PRUEBAS.md, y por incorporar las capturas al informe.
 
 ## Arquitectura general
 
@@ -171,7 +171,7 @@ La ejecución local por HTTP y el flujo principal desde React ya están document
 | Evidencia obligatoria | Estado |
 | --- | --- |
 | Repositorio GitHub público | [MachinaBR/rubitec-inventario](https://github.com/MachinaBR/rubitec-inventario) |
-| URL del backend | Pendiente de desplegar |
+| URL del backend | [API en Render](https://rubitec-api.onrender.com) · [Comprobación de salud](https://rubitec-api.onrender.com/api/health) |
 | URL del frontend | Pendiente de desplegar |
 | Capturas de funcionamiento | Pantallas locales observadas; falta incorporar los archivos de imagen al informe |
 | Video con cámara y pantalla | Pendiente de grabar por el estudiante |
