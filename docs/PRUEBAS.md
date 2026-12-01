@@ -18,7 +18,20 @@ El entorno de preparación no pudo resolver inicialmente el servidor de dependen
 
 El empaquetado local inicial necesitó dependencias que no estaban en la caché. Esa limitación quedó superada en GitHub Actions, donde `mvn -B verify` generó el JAR ejecutable con BUILD SUCCESS. La API local se inició con INICIAR_BACKEND.cmd desde la sesión normal de Windows y sus respuestas HTTP se verificaron.
 
-Se prepararon Node.js 24.22.3 y npm 11.19.1 para la ejecución local de Vite 7.3.8. La compilación local y la de GitHub Actions terminaron correctamente. El fallo inicial de CORS se corrigió y, después del reinicio, el ingreso y el flujo principal desde React funcionaron. La [corrección y su prueba](evidencias/correccion_cors.md) están documentadas. Siguen pendientes las verificaciones adicionales señaladas en la tabla y las URLs públicas del backend y frontend.
+Se prepararon Node.js 24.22.3 y npm 11.19.1 para la ejecución local de Vite 7.3.8. La compilación local y la de GitHub Actions terminaron correctamente. El fallo inicial de CORS se corrigió y, después del reinicio, el ingreso y el flujo principal desde React funcionaron. La [corrección y su prueba](evidencias/correccion_cors.md) están documentadas. La tabla de verificación manual indica los casos adicionales pendientes.
+
+## Comprobación en producción del 1 de diciembre de 2026
+
+Se consultaron la [web en Vercel](https://rubitec-inventario.vercel.app) y la [API en Render](https://rubitec-api.onrender.com/api/health) por HTTPS. La comprobación de sesión se realizó sin enviar credenciales.
+
+| Solicitud | Resultado observado |
+| --- | --- |
+| `GET /` y los archivos JavaScript y CSS de la página | HTTP 200 en los tres recursos. El JavaScript publicado usa `https://rubitec-api.onrender.com/api`. |
+| `GET /api/health` | HTTP 200. La API devolvió `estado: UP` y `servicio: rubitec-api`. |
+| `GET /api/sesion` sin cabecera `Origin` | HTTP 401, correspondiente a una sesión sin credenciales. |
+| `OPTIONS /api/sesion` con el origen de Vercel | A las 09:49 (hora de Colombia), Render respondió HTTP 403 con `Invalid CORS request`. El servicio aún rechazaba el origen configurado en el [Blueprint publicado](https://github.com/MachinaBR/rubitec-inventario/commit/05e26d3040aa60ed8d8be9019896a1f0a282d9c6). |
+
+Para validar el acceso desde React, la API debe aceptar la solicitud previa y devolver `Access-Control-Allow-Origin: https://rubitec-inventario.vercel.app`. La verificación del inventario y sus movimientos requiere iniciar sesión con una cuenta de producción.
 
 ## Cobertura de las diez pruebas de integración ejecutadas
 
