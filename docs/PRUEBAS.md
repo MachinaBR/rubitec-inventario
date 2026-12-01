@@ -29,9 +29,10 @@ Se consultaron la [web en Vercel](https://rubitec-inventario.vercel.app) y la [A
 | `GET /` y los archivos JavaScript y CSS de la página | HTTP 200 en los tres recursos. El JavaScript publicado usa `https://rubitec-api.onrender.com/api`. |
 | `GET /api/health` | HTTP 200. La API devolvió `estado: UP` y `servicio: rubitec-api`. |
 | `GET /api/sesion` sin cabecera `Origin` | HTTP 401, correspondiente a una sesión sin credenciales. |
-| `OPTIONS /api/sesion` con el origen de Vercel | A las 09:49 (hora de Colombia), Render respondió HTTP 403 con `Invalid CORS request`. El servicio aún rechazaba el origen configurado en el [Blueprint publicado](https://github.com/MachinaBR/rubitec-inventario/commit/05e26d3040aa60ed8d8be9019896a1f0a282d9c6). |
+| `OPTIONS /api/sesion` con el origen de Vercel | A las 09:56 (hora de Colombia) la API respondió HTTP 200, permitió el método `GET` y las cabeceras `authorization` y `content-type`, y devolvió el origen exacto `https://rubitec-inventario.vercel.app`. |
+| `GET /api/sesion` con el origen de Vercel y sin credenciales | HTTP 401 con `Access-Control-Allow-Origin: https://rubitec-inventario.vercel.app`. Así, el navegador puede entregar la respuesta de autenticación a la interfaz. |
 
-Para validar el acceso desde React, la API debe aceptar la solicitud previa y devolver `Access-Control-Allow-Origin: https://rubitec-inventario.vercel.app`. La verificación del inventario y sus movimientos requiere iniciar sesión con una cuenta de producción.
+En la primera consulta, a las 09:49, Render respondió HTTP 403 a la solicitud previa. A las 09:56, con la nueva configuración de `CORS_ORIGINS` desplegada, se obtuvieron los resultados de la tabla. El [cambio en el Blueprint](https://github.com/MachinaBR/rubitec-inventario/commit/05e26d3040aa60ed8d8be9019896a1f0a282d9c6) conserva el dominio permitido. Queda pendiente comprobar el inventario y sus movimientos con una sesión autenticada en producción.
 
 ## Cobertura de las diez pruebas de integración ejecutadas
 
