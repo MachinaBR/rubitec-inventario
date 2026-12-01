@@ -1,6 +1,6 @@
 # Publicación del proyecto
 
-Estado actual: [repositorio público publicado](https://github.com/MachinaBR/rubitec-inventario) en la cuenta MachinaBR y rama principal main. El código está organizado en commits de backend, frontend y documentación. La [ejecución de GitHub Actions](https://github.com/MachinaBR/rubitec-inventario/actions/runs/46303878781) aprobó las diez pruebas de API con PostgreSQL 16.16, el empaquetado JAR y la compilación de React. El backend ya responde en Render. Falta verificar el frontend público y su acceso al inventario.
+La rama `main` del [repositorio público](https://github.com/MachinaBR/rubitec-inventario) contiene el código de la web y de la API. La [ejecución de GitHub Actions](https://github.com/MachinaBR/rubitec-inventario/actions/runs/46303878781) aprobó las diez pruebas de API con PostgreSQL 16.16, el empaquetado JAR y la compilación de React. Render aloja la API y Vercel sirve la web pública.
 
 ## 1. GitHub
 
@@ -38,17 +38,17 @@ El servicio público está en https://rubitec-api.onrender.com. El 30 de noviemb
 
 ## 3. Frontend en Vercel
 
-Importar `MachinaBR/rubitec-inventario` desde la rama `main`. Dejar **Root Directory** en `./` y pulsar **Deploy**. El archivo `vercel.json` de la raíz instala las dependencias de `frontend`, ejecuta Vite y publica el contenido de `frontend/dist`.
+Vercel publicó la rama `main` de `MachinaBR/rubitec-inventario` con **Root Directory** en `frontend` y **Application Preset** en `Vite`. El 30 de noviembre de 2026, [la web de producción](https://rubitec-inventario.vercel.app) respondió con HTTP 200 y el título «RUBITEC | Inventario técnico».
 
-Si el proyecto ya tiene `frontend` como directorio raíz, Vercel usa `frontend/vercel.json`, ejecuta `npm run build` y publica `dist`.
+Con esa configuración Vercel usa `frontend/vercel.json`, ejecuta `npm run build` y publica `dist`. Si se importa el repositorio completo con la raíz `./`, el archivo `vercel.json` de la raíz compila la misma aplicación y publica `frontend/dist`.
 
 La compilación de producción toma `VITE_API_URL=https://rubitec-api.onrender.com/api` de `frontend/.env.production`. Si se traslada la API, se puede configurar la nueva dirección en las variables de entorno del proyecto en Vercel y volver a desplegar. Los valores con el prefijo `VITE_` son públicos.
 
-Copiar el origen definitivo del frontend a `CORS_ORIGINS` en Render y volver a desplegar el backend. Abrir la web, ingresar y repetir un flujo completo. No basta con que cargue la pantalla de acceso.
+El Blueprint de Render fija `CORS_ORIGINS` en `https://rubitec-inventario.vercel.app`. Para comprobar la integración después de la sincronización, la solicitud previa `OPTIONS /api/sesion` debe devolver ese mismo origen en `Access-Control-Allow-Origin`. Una solicitud `GET /api/sesion` sin credenciales debe recibir HTTP 401. El acceso a las fichas y los movimientos se prueba desde la web con una cuenta de producción.
 
 ## 4. Evidencias reales
 
-Agregar las tres URLs al README y al informe. Capturar el inventario, una salida/devolución, el stock resultante, una respuesta de error y el historial. Registrar los resultados de las pruebas en producción y grabar el video después de verificar esos enlaces.
+El README reúne los tres enlaces públicos. Para el informe y el video, capturar el inventario, una salida y su devolución, el stock resultante, una respuesta de error y el historial tras ingresar con la cuenta correspondiente.
 
 ## Referencias
 

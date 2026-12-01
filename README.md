@@ -2,7 +2,7 @@
 
 Aplicación académica para identificar equipos, consultar su configuración, registrar alquileres y devoluciones, documentar revisiones y conservar su historial. Da continuidad al diseño del momento 2.
 
-**Estado: flujo principal de React verificado localmente y CI de GitHub aprobada con PostgreSQL 16.16.** Las diez pruebas de integración pasaron con H2 local y con PostgreSQL en GitHub Actions. También se completaron 155 comprobaciones de reglas, el empaquetado JAR y la compilación de React. La [ejecución de CI](https://github.com/MachinaBR/rubitec-inventario/actions/runs/46303878781) y su [resumen](docs/evidencias/github_actions.json) conservan la evidencia. El [registro de API](docs/evidencias/pruebas_manuales_backend.md) documenta catorce casos observados en Thunder Client y la [prueba de interfaz](docs/evidencias/pruebas_interfaz_local.md) registra el ciclo del caso MAB. El repositorio público ya contiene el código y la documentación técnica. El backend está publicado en Render. Quedan por verificar el frontend público y los casos adicionales de PRUEBAS.md, y por incorporar las capturas al informe.
+**El frontend está publicado en Vercel y la API en Render.** La web pública responde con HTTP 200 y carga la pantalla de acceso de RUBITEC. Las diez pruebas de integración pasaron con H2 local y con PostgreSQL 16.16 en GitHub Actions. También se completaron 155 comprobaciones de reglas, el empaquetado JAR y la compilación de React. La [ejecución de CI](https://github.com/MachinaBR/rubitec-inventario/actions/runs/46303878781) y su [resumen](docs/evidencias/github_actions.json) conservan la evidencia. El [registro de API](docs/evidencias/pruebas_manuales_backend.md) documenta catorce casos observados en Thunder Client y la [prueba de interfaz](docs/evidencias/pruebas_interfaz_local.md) registra el ciclo del caso MAB. Sigue pendiente probar ese ciclo con una cuenta de producción.
 
 ## Arquitectura general
 
@@ -14,7 +14,7 @@ React presenta las pantallas; Spring Boot aplica permisos y reglas; PostgreSQL c
 | API | Java 21 + Spring Boot 3.5 | Validación, permisos, disponibilidad y transacciones |
 | Persistencia | Spring Data JPA + PostgreSQL | Datos y relaciones persistentes |
 | Pruebas | JUnit, MockMvc y H2 / PostgreSQL | Flujo de API, permisos, integridad y concurrencia |
-| Publicación prevista | Render con Docker y Vercel | Backend y frontend separados |
+| Despliegue | Vercel y Render | Frontend en Vercel, API en Docker y PostgreSQL en Render |
 
 Se conserva Java por continuidad con la arquitectura elegida en el momento 2. La tecnología del backend es una diferencia frente a Flask/FastAPI, mencionados en el enunciado del momento 3; no se presenta como un cumplimiento literal de esa indicación.
 
@@ -166,20 +166,20 @@ Esta comprobación fue ejecutada y completó **155 verificaciones**. No sustituy
 
 ## Capturas y enlaces
 
-La ejecución local por HTTP y el flujo principal desde React ya están documentados en los registros de evidencias. Se incluye el resumen de las diez pruebas de integración aprobadas en JSON. Falta incorporar los archivos de las capturas al informe final y comprobar los despliegues públicos.
+Los registros de evidencias incluyen las pruebas locales de la API y del flujo desde React, además del resumen de integración en JSON. Los enlaces de producción permiten abrir la aplicación y consultar la salud de la API.
 
 | Evidencia obligatoria | Estado |
 | --- | --- |
 | Repositorio GitHub público | [MachinaBR/rubitec-inventario](https://github.com/MachinaBR/rubitec-inventario) |
 | URL del backend | [API en Render](https://rubitec-api.onrender.com) · [Comprobación de salud](https://rubitec-api.onrender.com/api/health) |
-| URL del frontend | Pendiente de desplegar |
+| URL del frontend | [Inventario técnico de RUBITEC](https://rubitec-inventario.vercel.app) |
 | Capturas de funcionamiento | Pantallas locales observadas; falta incorporar los archivos de imagen al informe |
 | Video con cámara y pantalla | Pendiente de grabar por el estudiante |
 | PDF final | Documento de entrega separado; falta completar con evidencias reales |
 
 ## Retos, mejoras futuras y aprendizajes
 
-Los retos de diseño fueron conservar la identidad de cada activo, separar ubicación de condición técnica y mantener el historial al actualizar datos. Se corrigieron problemas de autenticación, acceso a entidades relacionadas y CORS. Las pruebas automatizadas y las solicitudes reales ayudaron a identificar sus causas. El flujo local y las pruebas de API con PostgreSQL ya se verificaron; el siguiente paso es comprobar los despliegues públicos.
+Los retos de diseño fueron conservar la identidad de cada activo, separar ubicación de condición técnica y mantener el historial al actualizar datos. Se corrigieron problemas de autenticación, acceso a entidades relacionadas y CORS. Las pruebas automatizadas y las solicitudes reales ayudaron a identificar sus causas.
 
 Mejoras previstas: gestión de usuarios persistentes, recuperación de acceso, migraciones, paginación, pruebas de rendimiento con 1.000 equipos, ranuras RAM, documentos adjuntos asociados a varios eventos y pruebas automáticas del navegador. La reflexión personal final debe escribirse con la experiencia real del estudiante al ejecutar y depurar el proyecto.
 
