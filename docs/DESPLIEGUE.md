@@ -38,7 +38,9 @@ El servicio público está en https://rubitec-api.onrender.com. El 30 de noviemb
 
 ## 3. Frontend en Vercel
 
-Importar el mismo repositorio. Configurar `frontend` como directorio raíz, Vite como framework, `npm run build` como construcción y `dist` como salida.
+Importar `MachinaBR/rubitec-inventario` desde la rama `main`. Dejar **Root Directory** en `./` y pulsar **Deploy**. El archivo `vercel.json` de la raíz instala las dependencias de `frontend`, ejecuta Vite y publica el contenido de `frontend/dist`.
+
+Si el proyecto ya tiene `frontend` como directorio raíz, Vercel usa `frontend/vercel.json`, ejecuta `npm run build` y publica `dist`.
 
 La compilación de producción toma `VITE_API_URL=https://rubitec-api.onrender.com/api` de `frontend/.env.production`. Si se traslada la API, se puede configurar la nueva dirección en las variables de entorno del proyecto en Vercel y volver a desplegar. Los valores con el prefijo `VITE_` son públicos.
 
