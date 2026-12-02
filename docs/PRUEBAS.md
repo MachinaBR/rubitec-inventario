@@ -46,6 +46,14 @@ El alta incorporó una unidad al stock físico. Su condición técnica quedó pe
 
 Durante un intento anterior, la interfaz agotó su espera de 20 segundos. El [ajuste del cliente](https://github.com/MachinaBR/rubitec-inventario/commit/7131f2af4d254dd9f2040990002b8bd9b7e2dd82) amplió el plazo a dos minutos. En una prueba con tiempo simulado, la solicitud de inicio de sesión recibió correctamente una respuesta tras 65 segundos. Al agotar el plazo de un alta, el cliente envió una sola solicitud e indicó buscar el ID antes de volver a guardarlo.
 
+### Demora al guardar desde la web
+
+El 1 de diciembre, a las 20:16 de Colombia, la primera consulta a `/api/health` respondió HTTP 200 en 38,1 segundos. La consulta siguiente tardó 5,0 segundos. El endpoint ejecutó `SELECT 1` en PostgreSQL en ambas ocasiones. Render también aceptó la solicitud previa del navegador para enviar una revisión desde el dominio de Vercel con `POST`, `Authorization` y `Content-Type`.
+
+La interfaz comprueba la conexión tras una pausa prolongada antes de enviar cambios. Al recibir la confirmación de la API, muestra el resultado y actualiza la lista de equipos en segundo plano. Los contadores usan el stock y la disponibilidad que devuelve esa lista. El historial y los movimientos se consultan al abrir sus vistas.
+
+Con la compilación de producción y una API simulada se probaron dos interrupciones. Cuando falló la comprobación previa, el formulario conservó los campos y envió cero escrituras. Cuando se perdió la respuesta después de guardar, la revisión apareció en el historial simulado y la interfaz permitió consultarla sin repetir el envío.
+
 ## Cobertura de las diez pruebas de integración ejecutadas
 
 | Caso | Resultado esperado |
