@@ -42,7 +42,7 @@ El usuario `tecnico` inició sesión y registró el Lenovo ThinkPad T480 con ID 
 | ---: | ---: | ---: | ---: |
 | 1 | 1 | 0 | 0 |
 
-El alta incorporó una unidad al stock físico. Su condición técnica quedó pendiente de revisión y la ficha figuró como «No disponible». Aún queda por verificar en producción cómo cambian esos indicadores al registrar la revisión y los movimientos de alquiler.
+El alta incorporó una unidad al stock físico. Su condición técnica inicial fue «Pendiente de revisión» y la ficha figuró como «No disponible».
 
 Durante un intento anterior, la interfaz agotó su espera de 20 segundos. El [ajuste del cliente](https://github.com/MachinaBR/rubitec-inventario/commit/7131f2af4d254dd9f2040990002b8bd9b7e2dd82) amplió el plazo a dos minutos. En una prueba con tiempo simulado, la solicitud de inicio de sesión recibió correctamente una respuesta tras 65 segundos. Al agotar el plazo de un alta, el cliente envió una sola solicitud e indicó buscar el ID antes de volver a guardarlo.
 
@@ -53,6 +53,15 @@ El 1 de diciembre, a las 20:16 de Colombia, la primera consulta a `/api/health` 
 La interfaz comprueba la conexión tras una pausa prolongada antes de enviar cambios. Al recibir la confirmación de la API, muestra el resultado y actualiza la lista de equipos en segundo plano. Los contadores usan el stock y la disponibilidad que devuelve esa lista. El historial y los movimientos se consultan al abrir sus vistas.
 
 Con la compilación de producción y una API simulada se probaron dos interrupciones. Cuando falló la comprobación previa, el formulario conservó los campos y envió cero escrituras. Cuando se perdió la respuesta después de guardar, la revisión apareció en el historial simulado y la interfaz permitió consultarla sin repetir el envío.
+
+### Revisión técnica en producción
+
+En la web publicada, el perfil `tecnico` guardó la revisión del Lenovo ThinkPad T480 `RBT-00005` con el resultado «Listo para entregar». La pantalla mostró «Revisión técnica guardada». La unidad siguió en bodega y pasó a estar disponible para alquiler.
+
+| Estado observado | Equipos activos | En bodega | Listos para entregar | En alquiler |
+| --- | ---: | ---: | ---: | ---: |
+| Tras el alta | 1 | 1 | 0 | 0 |
+| Tras guardar la revisión | 1 | 1 | 1 | 0 |
 
 ## Cobertura de las diez pruebas de integración ejecutadas
 
@@ -89,11 +98,11 @@ La siguiente tabla distingue las comprobaciones ya observadas desde React de las
 | Devolución MAB | Devolver RBT-00005 | En bodega, stock 1, no disponible | Verificado; total en bodega de 3 a 4 y equipo pendiente de revisión |
 | Pendiente | Abrir falla de batería | No listo y evento visible | Verificado sobre el caso de demostración |
 | Reparación | Cerrar pendiente con acción | Exige nueva revisión | Verificado; acción registrada expresamente como simulación académica |
-| Revisión satisfactoria | Guardar pruebas y resultado Listo | Disponible si no tiene pendientes | Verificado; disponibles de 1 a 2 |
+| Revisión satisfactoria | Guardar pruebas y resultado Listo | Disponible si no tiene pendientes | En local, los disponibles pasaron de 1 a 2. En producción, de 0 a 1 con RBT-00005. |
 | Nueva salida | Registrar alquiler con administración | Stock físico disminuye en uno | Verificado; total en bodega de 4 a 3 |
 | Navegación móvil | Revisar con pantalla estrecha | Formularios y ficha utilizables | Pendiente |
 | Error de conexión | Apagar temporalmente la API | Mensaje legible y sin falsa confirmación | Pendiente |
 | Persistencia | Reiniciar backend | Se conservan los eventos | Verificado; continuaron visibles PRUEBA-SALIDA-001 y PRUEBA-DEVOLUCION-001 |
-| Despliegue | Repetir flujo en URLs públicas | Mismos estados y respuestas correctas | Ingreso y alta verificados. Revisión y movimientos pendientes en producción. |
+| Despliegue | Repetir flujo en URLs públicas | Mismos estados y respuestas correctas | Ingreso, alta y revisión verificados. Pendientes la salida y la devolución en producción. |
 
 Capturar inventario antes y después, respuesta de Thunder Client o Postman, historial y enlaces reales. Las pruebas de rendimiento del momento 2 requieren una medición adicional; todavía no se evaluaron.
