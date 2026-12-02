@@ -2,7 +2,9 @@
 
 Aplicación académica para identificar equipos, consultar su configuración, registrar alquileres y devoluciones, documentar revisiones y conservar su historial. Da continuidad al diseño del momento 2.
 
-**El frontend está publicado en Vercel y la API en Render.** En producción se comprobó el acceso con el perfil técnico y el [alta de un Lenovo ThinkPad T480](docs/PRUEBAS.md#alta-de-un-equipo-desde-la-web-publicada). El inventario mostró una unidad en bodega pendiente de revisión. Las diez pruebas de integración pasaron con H2 local y con PostgreSQL 16.16 en GitHub Actions. También se completaron 155 comprobaciones de reglas, el empaquetado JAR y la compilación de React. La [ejecución de CI](https://github.com/MachinaBR/rubitec-inventario/actions/runs/46303878781) y su [resumen](docs/evidencias/github_actions.json) conservan la evidencia. El [registro de API](docs/evidencias/pruebas_manuales_backend.md) documenta catorce casos observados en Thunder Client y la [prueba de interfaz](docs/evidencias/pruebas_interfaz_local.md) registra el ciclo local del caso MAB.
+**El frontend está publicado en Vercel y la API en Render.** En producción, el perfil técnico registró y revisó el Lenovo ThinkPad T480 `RBT-00005`. Administración registró su salida a MAB. El inventario pasó de una unidad en bodega a una en alquiler. [Alta del equipo](docs/PRUEBAS.md#alta-de-un-equipo-desde-la-web-publicada) · [Salida a alquiler](docs/PRUEBAS.md#salida-a-alquiler-en-producción)
+
+Las diez pruebas de integración pasaron con H2 local y con PostgreSQL 16.16 en GitHub Actions. También se completaron 155 comprobaciones de reglas, el empaquetado JAR y la compilación de React. La [ejecución de CI](https://github.com/MachinaBR/rubitec-inventario/actions/runs/46303878781) y su [resumen](docs/evidencias/github_actions.json) conservan la evidencia. El [registro de API](docs/evidencias/pruebas_manuales_backend.md) documenta catorce casos observados en Thunder Client y la [prueba de interfaz](docs/evidencias/pruebas_interfaz_local.md) registra el ciclo local del caso MAB.
 
 ## Arquitectura general
 
@@ -168,12 +170,14 @@ Esta comprobación fue ejecutada y completó **155 verificaciones**. No sustituy
 
 Los registros de evidencias incluyen las pruebas locales de la API y del flujo desde React, además del resumen de integración en JSON. Los enlaces de producción permiten abrir la aplicación y consultar la salud de la API.
 
+![Inventario de RUBITEC tras la salida del equipo RBT-00005 a MAB, con cero equipos en bodega y uno en alquiler](docs/evidencias/salida-alquiler-mab.png)
+
 | Evidencia obligatoria | Estado |
 | --- | --- |
 | Repositorio GitHub público | [MachinaBR/rubitec-inventario](https://github.com/MachinaBR/rubitec-inventario) |
 | URL del backend | [API en Render](https://rubitec-api.onrender.com) · [Comprobación de salud](https://rubitec-api.onrender.com/api/health) |
 | URL del frontend | [Inventario técnico de RUBITEC](https://rubitec-inventario.vercel.app) |
-| Capturas de funcionamiento | Pantallas locales observadas; falta incorporar los archivos de imagen al informe |
+| Capturas de funcionamiento | [Inventario después de la salida a MAB](docs/evidencias/salida-alquiler-mab.png) |
 | Video con cámara y pantalla | Pendiente de grabar por el estudiante |
 | PDF final | Documento de entrega separado; falta completar con evidencias reales |
 

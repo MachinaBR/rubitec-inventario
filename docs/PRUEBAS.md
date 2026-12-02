@@ -63,6 +63,19 @@ En la web publicada, el perfil `tecnico` guardó la revisión del Lenovo ThinkPa
 | Tras el alta | 1 | 1 | 0 | 0 |
 | Tras guardar la revisión | 1 | 1 | 1 | 0 |
 
+## Salida a alquiler en producción
+
+El 2 de diciembre de 2026, la vista Inventario de la web publicada mostró el mensaje «Movimiento registrado. Se actualizaron las existencias». Con el perfil `admin`, el Lenovo ThinkPad T480 `RBT-00005` (serial `PRUEBA-WEB/005`) figuró en alquiler con MAB.
+
+| Indicador | Antes de la salida | Después de la salida |
+| --- | ---: | ---: |
+| Equipos activos | 1 | 1 |
+| En bodega | 1 | 0 |
+| Listos para entregar | 1 | 0 |
+| En alquiler | 0 | 1 |
+
+La ficha conservó el resultado «Listo para entregar» de la revisión técnica. Al pasar a MAB, su disponibilidad cambió a «No disponible». El contador de listos para entregar refleja cuántos equipos pueden salir de bodega en ese momento. [Captura del inventario después de la salida](evidencias/salida-alquiler-mab.png)
+
 ## Cobertura de las diez pruebas de integración ejecutadas
 
 | Caso | Resultado esperado |
@@ -99,10 +112,10 @@ La siguiente tabla distingue las comprobaciones ya observadas desde React de las
 | Pendiente | Abrir falla de batería | No listo y evento visible | Verificado sobre el caso de demostración |
 | Reparación | Cerrar pendiente con acción | Exige nueva revisión | Verificado; acción registrada expresamente como simulación académica |
 | Revisión satisfactoria | Guardar pruebas y resultado Listo | Disponible si no tiene pendientes | En local, los disponibles pasaron de 1 a 2. En producción, de 0 a 1 con RBT-00005. |
-| Nueva salida | Registrar alquiler con administración | Stock físico disminuye en uno | Verificado; total en bodega de 4 a 3 |
+| Nueva salida | Registrar alquiler con administración | Stock físico disminuye en uno | En local, los equipos en bodega pasaron de 4 a 3. En producción, de 1 a 0 con la salida de RBT-00005 a MAB. |
 | Navegación móvil | Revisar con pantalla estrecha | Formularios y ficha utilizables | Pendiente |
 | Error de conexión | Apagar temporalmente la API | Mensaje legible y sin falsa confirmación | Pendiente |
 | Persistencia | Reiniciar backend | Se conservan los eventos | Verificado; continuaron visibles PRUEBA-SALIDA-001 y PRUEBA-DEVOLUCION-001 |
-| Despliegue | Repetir flujo en URLs públicas | Mismos estados y respuestas correctas | Ingreso, alta y revisión verificados. Pendientes la salida y la devolución en producción. |
+| Despliegue | Repetir flujo en URLs públicas | Mismos estados y respuestas correctas | Ingreso, alta, revisión y salida a alquiler verificados. Queda por comprobar la devolución en producción. |
 
 Capturar inventario antes y después, respuesta de Thunder Client o Postman, historial y enlaces reales. Las pruebas de rendimiento del momento 2 requieren una medición adicional; todavía no se evaluaron.
