@@ -22,7 +22,7 @@ Se prepararon Node.js 24.22.3 y npm 11.19.1 para la ejecución local de Vite 7.3
 
 ## Comprobación en producción del 1 de diciembre de 2026
 
-Se consultaron la [web en Vercel](https://rubitec-inventario.vercel.app) y la [API en Render](https://rubitec-api.onrender.com/api/health) por HTTPS. La comprobación de sesión se realizó sin enviar credenciales.
+Se consultaron la [web en Vercel](https://rubitec-inventario.vercel.app) y la [API en Render](https://rubitec-api.onrender.com/api/health) por HTTPS. Las solicitudes de la siguiente tabla comprueban el acceso público y la respuesta de la API sin credenciales.
 
 | Solicitud | Resultado observado |
 | --- | --- |
@@ -32,7 +32,19 @@ Se consultaron la [web en Vercel](https://rubitec-inventario.vercel.app) y la [A
 | `OPTIONS /api/sesion` con el origen de Vercel | A las 09:56 (hora de Colombia) la API respondió HTTP 200, permitió el método `GET` y las cabeceras `authorization` y `content-type`, y devolvió el origen exacto `https://rubitec-inventario.vercel.app`. |
 | `GET /api/sesion` con el origen de Vercel y sin credenciales | HTTP 401 con `Access-Control-Allow-Origin: https://rubitec-inventario.vercel.app`. Así, el navegador puede entregar la respuesta de autenticación a la interfaz. |
 
-En la primera consulta, a las 09:49, Render respondió HTTP 403 a la solicitud previa. A las 09:56, con la nueva configuración de `CORS_ORIGINS` desplegada, se obtuvieron los resultados de la tabla. El [cambio en el Blueprint](https://github.com/MachinaBR/rubitec-inventario/commit/05e26d3040aa60ed8d8be9019896a1f0a282d9c6) conserva el dominio permitido. Queda pendiente comprobar el inventario y sus movimientos con una sesión autenticada en producción.
+En la primera consulta, a las 09:49, Render respondió HTTP 403 a la solicitud previa. A las 09:56, con la nueva configuración de `CORS_ORIGINS` desplegada, se obtuvieron los resultados de la tabla. El [cambio en el Blueprint](https://github.com/MachinaBR/rubitec-inventario/commit/05e26d3040aa60ed8d8be9019896a1f0a282d9c6) conserva el dominio permitido.
+
+### Alta de un equipo desde la web publicada
+
+El usuario `tecnico` inició sesión y registró el Lenovo ThinkPad T480 con ID `RBT-00005` y serial `PRUEBA-WEB/005`. La pantalla confirmó «Equipo registrado en bodega y pendiente de revisión». El inventario mostró una sola fila para ese ID.
+
+| Equipos activos | En bodega | Listos para entregar | En alquiler |
+| ---: | ---: | ---: | ---: |
+| 1 | 1 | 0 | 0 |
+
+El alta incorporó una unidad al stock físico. Su condición técnica quedó pendiente de revisión y la ficha figuró como «No disponible». Aún queda por verificar en producción cómo cambian esos indicadores al registrar la revisión y los movimientos de alquiler.
+
+Durante un intento anterior, la interfaz agotó su espera de 20 segundos. El [ajuste del cliente](https://github.com/MachinaBR/rubitec-inventario/commit/7131f2af4d254dd9f2040990002b8bd9b7e2dd82) amplió el plazo a dos minutos. En una prueba con tiempo simulado, la solicitud de inicio de sesión recibió correctamente una respuesta tras 65 segundos. Al agotar el plazo de un alta, el cliente envió una sola solicitud e indicó buscar el ID antes de volver a guardarlo.
 
 ## Cobertura de las diez pruebas de integración ejecutadas
 
@@ -64,7 +76,7 @@ La siguiente tabla distingue las comprobaciones ya observadas desde React de las
 
 | Prueba | Pasos | Criterio de aceptación | Resultado observado |
 | --- | --- | --- | --- |
-| Alta | Registrar ID y serial nuevos | Aparece en inventario, pendiente de revisión | Pendiente |
+| Alta | Registrar ID y serial nuevos | Aparece en inventario, pendiente de revisión | Verificado en producción con RBT-00005 y PRUEBA-WEB/005 |
 | Búsqueda | Buscar por ID y por serial | Se recupera el mismo equipo | Verificado con RBT-00005 y DEMO-LENOVO-005 |
 | Devolución MAB | Devolver RBT-00005 | En bodega, stock 1, no disponible | Verificado; total en bodega de 3 a 4 y equipo pendiente de revisión |
 | Pendiente | Abrir falla de batería | No listo y evento visible | Verificado sobre el caso de demostración |
@@ -74,6 +86,6 @@ La siguiente tabla distingue las comprobaciones ya observadas desde React de las
 | Navegación móvil | Revisar con pantalla estrecha | Formularios y ficha utilizables | Pendiente |
 | Error de conexión | Apagar temporalmente la API | Mensaje legible y sin falsa confirmación | Pendiente |
 | Persistencia | Reiniciar backend | Se conservan los eventos | Verificado; continuaron visibles PRUEBA-SALIDA-001 y PRUEBA-DEVOLUCION-001 |
-| Despliegue | Repetir flujo en URLs públicas | Mismos estados y respuestas correctas | Pendiente |
+| Despliegue | Repetir flujo en URLs públicas | Mismos estados y respuestas correctas | Ingreso y alta verificados. Revisión y movimientos pendientes en producción. |
 
 Capturar inventario antes y después, respuesta de Thunder Client o Postman, historial y enlaces reales. Las pruebas de rendimiento del momento 2 requieren una medición adicional; todavía no se evaluaron.
