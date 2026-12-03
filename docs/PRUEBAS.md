@@ -120,6 +120,6 @@ La siguiente tabla distingue las comprobaciones ya observadas desde React de las
 | Navegación móvil | Revisar con pantalla estrecha | Formularios y ficha utilizables | Pendiente |
 | Error de conexión | Apagar temporalmente la API | Mensaje legible y sin falsa confirmación | Pendiente |
 | Persistencia | Reiniciar backend | Se conservan los eventos | Verificado; continuaron visibles PRUEBA-SALIDA-001 y PRUEBA-DEVOLUCION-001 |
-| Despliegue | Repetir flujo en URLs públicas | Mismos estados y respuestas correctas | Ingreso, alta, revisión, salida y devolución verificados en la web publicada. Queda por cotejar ambas filas en «Últimos movimientos». |
+| Despliegue | Repetir flujo en URLs públicas | Mismos estados y respuestas correctas | Ingreso, alta, revisión, salida y devolución verificados en la web publicada. Tras volver a ingresar, se comprobaron ambos registros en «Últimos movimientos». |
 
 Capturar inventario antes y después, respuesta de Thunder Client o Postman, historial y enlaces reales. Las pruebas de rendimiento del momento 2 requieren una medición adicional; todavía no se evaluaron.
