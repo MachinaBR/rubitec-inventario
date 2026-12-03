@@ -2,7 +2,7 @@
 
 Aplicación académica para identificar equipos, consultar su configuración, registrar alquileres y devoluciones, documentar revisiones y conservar su historial. Da continuidad al diseño del momento 2.
 
-**El frontend está publicado en Vercel y la API en Render.** En producción, el perfil técnico registró y revisó el Lenovo ThinkPad T480 `RBT-00005`. Administración registró su salida a MAB. El inventario pasó de una unidad en bodega a una en alquiler. [Alta del equipo](docs/PRUEBAS.md#alta-de-un-equipo-desde-la-web-publicada) · [Salida a alquiler](docs/PRUEBAS.md#salida-a-alquiler-en-producción)
+**El frontend está publicado en Vercel y la API en Render.** En producción, el perfil técnico registró y revisó el Lenovo ThinkPad T480 `RBT-00005`. Administración registró su salida a MAB y su devolución. El equipo volvió a estar disponible cuando el técnico cerró el pendiente de batería y aprobó la nueva revisión. [Alta del equipo](docs/PRUEBAS.md#alta-de-un-equipo-desde-la-web-publicada) · [Salida a alquiler](docs/PRUEBAS.md#salida-a-alquiler-en-producción) · [Revisión tras la devolución](docs/PRUEBAS.md#revisión-posterior-a-la-devolución)
 
 Las diez pruebas de integración pasaron con H2 local y con PostgreSQL 16.16 en GitHub Actions. También se completaron 155 comprobaciones de reglas, el empaquetado JAR y la compilación de React. La [ejecución de CI](https://github.com/MachinaBR/rubitec-inventario/actions/runs/46303878781) y su [resumen](docs/evidencias/github_actions.json) conservan la evidencia. El [registro de API](docs/evidencias/pruebas_manuales_backend.md) documenta catorce casos observados en Thunder Client y la [prueba de interfaz](docs/evidencias/pruebas_interfaz_local.md) registra el ciclo local del caso MAB.
 

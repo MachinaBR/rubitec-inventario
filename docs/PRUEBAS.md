@@ -80,6 +80,18 @@ La ficha conservó el resultado «Listo para entregar» de la revisión técnica
 
 El 2 de diciembre de 2026, después de la salida de `RBT-00005` a MAB, Administración registró la entrada por devolución. La web confirmó el movimiento y el inventario pasó de cero a un equipo en bodega y de uno a cero en alquiler. El único equipo activo siguió sin estar listo para otra entrega. El selector de devolución quedó vacío al terminar el alquiler. [Captura de la confirmación y los contadores](evidencias/devolucion-mab-stock.png)
 
+### Revisión posterior a la devolución
+
+Después de la devolución de MAB, el perfil técnico abrió un pendiente por baja autonomía de la batería de `RBT-00005`. Al cerrarlo, dejó constancia de que el cambio de batería y la prueba sin cargador se habían simulado. El equipo permaneció en bodega durante los tres pasos.
+
+| Acción | Pendientes abiertos | Condición técnica | Disponible para entregar |
+| --- | ---: | --- | --- |
+| Abrir el pendiente de batería | 1 | No listo | No |
+| Cerrar el pendiente con la acción realizada | 0 | Pendiente de revisión | No |
+| Guardar la nueva revisión técnica | 0 | Listo para entregar | Sí |
+
+La web confirmó «Revisión técnica guardada». Los contadores mostraron un equipo activo, uno en bodega, uno listo para entregar y cero en alquiler.
+
 ## Cobertura de las diez pruebas de integración ejecutadas
 
 | Caso | Resultado esperado |
@@ -113,13 +125,13 @@ La siguiente tabla distingue las comprobaciones ya observadas desde React de las
 | Alta | Registrar ID y serial nuevos | Aparece en inventario, pendiente de revisión | Verificado en producción con RBT-00005 y PRUEBA-WEB/005 |
 | Búsqueda | Buscar por ID y por serial | Se recupera el mismo equipo | Verificado con RBT-00005 y DEMO-LENOVO-005 |
 | Devolución MAB | Devolver RBT-00005 | En bodega, stock 1, no disponible | En local, el total en bodega pasó de 3 a 4. En producción pasó de 0 a 1, con 0 listos y 0 en alquiler. |
-| Pendiente | Abrir falla de batería | No listo y evento visible | Verificado sobre el caso de demostración |
-| Reparación | Cerrar pendiente con acción | Exige nueva revisión | Verificado; acción registrada expresamente como simulación académica |
+| Pendiente | Abrir falla de batería | No listo y evento visible | La ficha de producción mostró un pendiente abierto y el equipo quedó en bodega, sin disponibilidad. |
+| Reparación | Cerrar pendiente con acción | Exige nueva revisión | En producción, el cierre dejó cero pendientes y el equipo en condición «Pendiente de revisión». La acción registrada fue simulada. |
 | Revisión satisfactoria | Guardar pruebas y resultado Listo | Disponible si no tiene pendientes | En local, los disponibles pasaron de 1 a 2. En producción, de 0 a 1 con RBT-00005. |
 | Nueva salida | Registrar alquiler con administración | Stock físico disminuye en uno | En local, los equipos en bodega pasaron de 4 a 3. En producción, de 1 a 0 con la salida de RBT-00005 a MAB. |
 | Navegación móvil | Revisar con pantalla estrecha | Formularios y ficha utilizables | Pendiente |
 | Error de conexión | Apagar temporalmente la API | Mensaje legible y sin falsa confirmación | Pendiente |
 | Persistencia | Reiniciar backend | Se conservan los eventos | Verificado; continuaron visibles PRUEBA-SALIDA-001 y PRUEBA-DEVOLUCION-001 |
-| Despliegue | Repetir flujo en URLs públicas | Mismos estados y respuestas correctas | Ingreso, alta, revisión, salida y devolución verificados en la web publicada. Tras volver a ingresar, se comprobaron ambos registros en «Últimos movimientos». |
+| Despliegue | Repetir flujo en URLs públicas | Mismos estados y respuestas correctas | Se verificaron el alta, la salida, la devolución y ambos movimientos en el historial. Después de cerrar el pendiente de batería y aprobar la nueva revisión, el equipo volvió a estar disponible. |
 
 Capturar inventario antes y después, respuesta de Thunder Client o Postman, historial y enlaces reales. Las pruebas de rendimiento del momento 2 requieren una medición adicional; todavía no se evaluaron.
