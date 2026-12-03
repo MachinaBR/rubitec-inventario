@@ -76,6 +76,10 @@ El 2 de diciembre de 2026, la vista Inventario de la web publicada mostró el me
 
 La ficha conservó el resultado «Listo para entregar» de la revisión técnica. Al pasar a MAB, su disponibilidad cambió a «No disponible». El contador de listos para entregar refleja cuántos equipos pueden salir de bodega en ese momento. [Captura del inventario después de la salida](evidencias/salida-alquiler-mab.png)
 
+## Devolución en producción
+
+El 2 de diciembre de 2026, después de la salida de `RBT-00005` a MAB, Administración registró la entrada por devolución. La web confirmó el movimiento y el inventario pasó de cero a un equipo en bodega y de uno a cero en alquiler. El único equipo activo siguió sin estar listo para otra entrega. El selector de devolución quedó vacío al terminar el alquiler. [Captura de la confirmación y los contadores](evidencias/devolucion-mab-stock.png)
+
 ## Cobertura de las diez pruebas de integración ejecutadas
 
 | Caso | Resultado esperado |
@@ -108,7 +112,7 @@ La siguiente tabla distingue las comprobaciones ya observadas desde React de las
 | --- | --- | --- | --- |
 | Alta | Registrar ID y serial nuevos | Aparece en inventario, pendiente de revisión | Verificado en producción con RBT-00005 y PRUEBA-WEB/005 |
 | Búsqueda | Buscar por ID y por serial | Se recupera el mismo equipo | Verificado con RBT-00005 y DEMO-LENOVO-005 |
-| Devolución MAB | Devolver RBT-00005 | En bodega, stock 1, no disponible | Verificado; total en bodega de 3 a 4 y equipo pendiente de revisión |
+| Devolución MAB | Devolver RBT-00005 | En bodega, stock 1, no disponible | En local, el total en bodega pasó de 3 a 4. En producción pasó de 0 a 1, con 0 listos y 0 en alquiler. |
 | Pendiente | Abrir falla de batería | No listo y evento visible | Verificado sobre el caso de demostración |
 | Reparación | Cerrar pendiente con acción | Exige nueva revisión | Verificado; acción registrada expresamente como simulación académica |
 | Revisión satisfactoria | Guardar pruebas y resultado Listo | Disponible si no tiene pendientes | En local, los disponibles pasaron de 1 a 2. En producción, de 0 a 1 con RBT-00005. |
@@ -116,6 +120,6 @@ La siguiente tabla distingue las comprobaciones ya observadas desde React de las
 | Navegación móvil | Revisar con pantalla estrecha | Formularios y ficha utilizables | Pendiente |
 | Error de conexión | Apagar temporalmente la API | Mensaje legible y sin falsa confirmación | Pendiente |
 | Persistencia | Reiniciar backend | Se conservan los eventos | Verificado; continuaron visibles PRUEBA-SALIDA-001 y PRUEBA-DEVOLUCION-001 |
-| Despliegue | Repetir flujo en URLs públicas | Mismos estados y respuestas correctas | Ingreso, alta, revisión y salida a alquiler verificados. Queda por comprobar la devolución en producción. |
+| Despliegue | Repetir flujo en URLs públicas | Mismos estados y respuestas correctas | Ingreso, alta, revisión, salida y devolución verificados en la web publicada. Queda por cotejar ambas filas en «Últimos movimientos». |
 
 Capturar inventario antes y después, respuesta de Thunder Client o Postman, historial y enlaces reales. Las pruebas de rendimiento del momento 2 requieren una medición adicional; todavía no se evaluaron.

@@ -177,7 +177,7 @@ Los registros de evidencias incluyen las pruebas locales de la API y del flujo d
 | Repositorio GitHub público | [MachinaBR/rubitec-inventario](https://github.com/MachinaBR/rubitec-inventario) |
 | URL del backend | [API en Render](https://rubitec-api.onrender.com) · [Comprobación de salud](https://rubitec-api.onrender.com/api/health) |
 | URL del frontend | [Inventario técnico de RUBITEC](https://rubitec-inventario.vercel.app) |
-| Capturas de funcionamiento | [Inventario después de la salida a MAB](docs/evidencias/salida-alquiler-mab.png) |
+| Capturas de funcionamiento | [Salida a MAB](docs/evidencias/salida-alquiler-mab.png) · [Devolución a bodega](docs/evidencias/devolucion-mab-stock.png) |
 | Video con cámara y pantalla | Pendiente de grabar por el estudiante |
 | PDF final | Documento de entrega separado; falta completar con evidencias reales |
 
