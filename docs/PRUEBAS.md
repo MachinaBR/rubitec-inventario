@@ -18,7 +18,7 @@ El entorno de preparación no pudo resolver inicialmente el servidor de dependen
 
 El empaquetado local inicial necesitó dependencias que no estaban en la caché. Esa limitación quedó superada en GitHub Actions, donde `mvn -B verify` generó el JAR ejecutable con BUILD SUCCESS. La API local se inició con INICIAR_BACKEND.cmd desde la sesión normal de Windows y sus respuestas HTTP se verificaron.
 
-Se prepararon Node.js 24.22.3 y npm 11.19.1 para la ejecución local de Vite 7.3.8. La compilación local y la de GitHub Actions terminaron correctamente. El fallo inicial de CORS se corrigió y, después del reinicio, el ingreso y el flujo principal desde React funcionaron. La [corrección y su prueba](evidencias/correccion_cors.md) están documentadas. La tabla de verificación manual indica los casos adicionales pendientes.
+Se prepararon Node.js 24.22.3 y npm 11.19.1 para la ejecución local de Vite 7.3.8. La compilación local y la de GitHub Actions terminaron correctamente. El fallo inicial de CORS se corrigió y, después del reinicio, el ingreso y el flujo principal desde React funcionaron. La [corrección y su prueba](evidencias/correccion_cors.md) están documentadas.
 
 ## Comprobación en producción del 1 de diciembre de 2026
 
@@ -52,7 +52,7 @@ El 1 de diciembre, a las 20:16 de Colombia, la primera consulta a `/api/health` 
 
 La interfaz comprueba la conexión tras una pausa prolongada antes de enviar cambios. Al recibir la confirmación de la API, muestra el resultado y actualiza la lista de equipos en segundo plano. Los contadores usan el stock y la disponibilidad que devuelve esa lista. El historial y los movimientos se consultan al abrir sus vistas.
 
-Con la compilación de producción y una API simulada se probaron dos interrupciones. Cuando falló la comprobación previa, el formulario conservó los campos y envió cero escrituras. Cuando se perdió la respuesta después de guardar, la revisión apareció en el historial simulado y la interfaz permitió consultarla sin repetir el envío.
+En una prueba local de la interfaz compilada se simularon un error de red y una respuesta HTTP 503 durante la comprobación previa. En ambos casos, el formulario conservó los campos, mostró el aviso y envió cero solicitudes de guardado. También se simuló la pérdida de la respuesta después de guardar. El historial permitió confirmar la revisión con un solo envío.
 
 ### Revisión técnica en producción
 
@@ -118,7 +118,7 @@ La prueba de rollback fuerza un error real superando el tamaño de la columna `u
 
 ## Verificación manual de la aplicación completa
 
-La siguiente tabla distingue las comprobaciones ya observadas desde React de las que siguen pendientes. Los detalles, referencias de movimientos e identificadores de eventos están en el registro de interfaz enlazado arriba.
+La tabla reúne los resultados de las pruebas de interfaz. Los identificadores de eventos y los soportes de los movimientos del recorrido local figuran en el [registro de la interfaz](evidencias/pruebas_interfaz_local.md).
 
 | Prueba | Pasos | Criterio de aceptación | Resultado observado |
 | --- | --- | --- | --- |
@@ -129,8 +129,8 @@ La siguiente tabla distingue las comprobaciones ya observadas desde React de las
 | Reparación | Cerrar pendiente con acción | Exige nueva revisión | En producción, el cierre dejó cero pendientes y el equipo en condición «Pendiente de revisión». La acción registrada fue simulada. |
 | Revisión satisfactoria | Guardar pruebas y resultado Listo | Disponible si no tiene pendientes | En local, los disponibles pasaron de 1 a 2. En producción, de 0 a 1 con RBT-00005. |
 | Nueva salida | Registrar alquiler con administración | Stock físico disminuye en uno | En local, los equipos en bodega pasaron de 4 a 3. En producción, de 1 a 0 con la salida de RBT-00005 a MAB. |
-| Navegación móvil | Revisar con pantalla estrecha | Formularios y ficha utilizables | Pendiente |
-| Error de conexión | Apagar temporalmente la API | Mensaje legible y sin falsa confirmación | Pendiente |
+| Navegación móvil | Revisar con pantalla estrecha | Formularios y ficha utilizables | El usuario confirmó desde su celular el funcionamiento de la web durante la prueba de consulta del inventario y la ficha. |
+| Error de conexión | Simular una interrupción al guardar una revisión | Mensaje legible y sin falsa confirmación | Verificado en local. Ante un fallo de red previo al guardado, la interfaz mostró el aviso, conservó los campos y envió cero solicitudes de escritura. |
 | Persistencia | Reiniciar backend | Se conservan los eventos | Verificado; continuaron visibles PRUEBA-SALIDA-001 y PRUEBA-DEVOLUCION-001 |
 | Despliegue | Repetir flujo en URLs públicas | Mismos estados y respuestas correctas | Se verificaron el alta, la salida, la devolución y ambos movimientos en el historial. Después de cerrar el pendiente de batería y aprobar la nueva revisión, el equipo volvió a estar disponible. |
 
