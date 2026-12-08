@@ -1,6 +1,6 @@
 # RUBITEC · Inventario técnico
 
-Aplicación académica para identificar equipos, consultar su configuración, registrar alquileres y devoluciones, documentar revisiones y conservar su historial. Da continuidad al diseño del momento 2.
+Aplicación para identificar equipos, consultar su configuración, registrar alquileres y devoluciones, documentar revisiones y conservar su historial. Da continuidad al diseño del momento 2.
 
 **El frontend está publicado en Vercel y la API en Render.** En producción, el perfil técnico registró y revisó el Lenovo ThinkPad T480 `RBT-00005`. Administración registró su salida a MAB y su devolución. El equipo volvió a estar disponible cuando el técnico cerró el pendiente de batería y aprobó la nueva revisión. [Alta del equipo](docs/PRUEBAS.md#alta-de-un-equipo-desde-la-web-publicada) · [Salida a alquiler](docs/PRUEBAS.md#salida-a-alquiler-en-producción) · [Revisión tras la devolución](docs/PRUEBAS.md#revisión-posterior-a-la-devolución)
 
